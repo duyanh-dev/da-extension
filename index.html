@@ -1,9 +1,24 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Duy Anh | Ultra Sidebar Extension - Light Clean</title>
+    <meta name="description" content="Ultra Sidebar Extension for web developers with 16+ productivity tools in a clean, lightweight interface.">
+    <meta name="keywords" content="Ultra Sidebar, browser extension, web developer tools, css editor, dom inspector, productivity">
+    <meta name="author" content="Duy Anh">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://duyanh-dev.github.io/da-extension/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Duy Anh | Ultra Sidebar Extension - Light Clean">
+    <meta property="og:description" content="Explore 16+ web developer tools in one elegant, draggable sidebar extension.">
+    <meta property="og:url" content="https://duyanh-dev.github.io/da-extension/">
+    <meta property="og:site_name" content="Ultra Sidebar Extension">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Duy Anh | Ultra Sidebar Extension - Light Clean">
+    <meta name="twitter:description" content="A clean and lightweight sidebar extension with 16+ tools for web developers.">
+    <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Crect width="100" height="100" rx="24" fill="%234f46e5"/%3E%3Ctext x="50" y="62" text-anchor="middle" font-size="44" font-family="Arial, sans-serif" font-weight="700" fill="white"%3EDA%3C/text%3E%3C/svg%3E'>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -108,6 +123,7 @@
 
         .gradient-text {
             background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+            background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -132,10 +148,9 @@
             </div>
             <div class="hidden md:flex gap-10 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
                 <a href="#playground" class="hover:text-indigo-600 transition">Playground</a>
-                <a href="#features" class="hover:text-indigo-600 transition">Chức năng</a>
+                <a href="#features" class="hover:text-indigo-600 transition">Features</a>
                 <a href="#sass-hud" class="hover:text-indigo-600 transition">SASS HUD</a>
             </div>
-            <a href="https://github.com" target="_blank" class="px-6 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition">GITHUB</a>
         </div>
     </nav>
 
@@ -149,11 +164,10 @@
                     THE POWER <br> <span class="gradient-text">ON SIDEBAR.</span>
                 </h1>
                 <p class="text-slate-500 text-xl max-w-lg mb-12 font-medium">
-                    Extension đa năng nhất cho Web Developer. Tích hợp 16+ công cụ trong một thanh Sidebar trượt tinh tế.
+                    The most versatile extension for web developers, combining 16+ tools in one elegant sliding sidebar.
                 </p>
                 <div class="flex flex-wrap gap-4">
-                    <button class="px-8 py-4 bg-indigo-600 text-white rounded-2xl font-bold shadow-xl shadow-indigo-100 transition-all hover:-translate-y-1">Install Extension</button>
-                    <button onclick="scrollToId('features')" class="px-8 py-4 glass text-slate-900 rounded-2xl font-bold hover:bg-white transition-all">Exploration</button>
+                    <button onclick="scrollToId('features')" class="px-8 py-4 glass text-slate-900 rounded-2xl font-bold hover:bg-white transition-all">Explore Features</button>
                 </div>
             </div>
 
@@ -171,7 +185,7 @@
 
                     <div class="flex flex-col items-center justify-center h-full text-center pointer-events-none">
                         <i class="fa-solid fa-arrows-up-down-left-right text-4xl text-slate-200 mb-6"></i>
-                        <p class="text-slate-400 font-bold max-w-xs">Thử cầm dấu ⋮⋮ để kéo thanh Toolbar tới bất kỳ đâu trong khung này.</p>
+                        <p class="text-slate-400 font-bold max-w-xs">Drag the ⋮⋮ handle to move the toolbar anywhere inside this workspace.</p>
                     </div>
 
                     <!-- INTERACTIVE TOOLBAR (FREE DRAG) -->
@@ -179,21 +193,21 @@
                         <div id="drag-handle">⋮⋮</div>
                         <div class="overflow-y-auto scroll-hide pb-4">
                             <div class="toolbar-btn"><span>🎨</span> <span class="btn-label">Edit CSS</span></div>
-                            <div class="toolbar-btn"><span>🏷️</span> <span class="btn-label">Xem Thuộc tính</span></div>
-                            <div class="toolbar-btn"><span>📝</span> <span class="btn-label">Ghi Chú</span></div>
+                            <div class="toolbar-btn"><span>🏷️</span> <span class="btn-label">View Attributes</span></div>
+                            <div class="toolbar-btn"><span>📝</span> <span class="btn-label">Notes</span></div>
                             <div class="toolbar-btn"><span>📋</span> <span class="btn-label">Clipboard</span></div>
                             <div class="toolbar-btn"><span>🧬</span> <span class="btn-label">SVG to Base64</span></div>
-                            <div class="toolbar-btn"><span>✏️</span> <span class="btn-label">Sửa Text</span></div>
-                            <div class="toolbar-btn"><span>📱</span> <span class="btn-label">Tạo QR Code</span></div>
-                            <div class="toolbar-btn"><span>🔎</span> <span class="btn-label">Phóng To</span></div>
+                            <div class="toolbar-btn"><span>✏️</span> <span class="btn-label">Edit Text</span></div>
+                            <div class="toolbar-btn"><span>📱</span> <span class="btn-label">Generate QR Code</span></div>
+                            <div class="toolbar-btn"><span>🔎</span> <span class="btn-label">Zoom</span></div>
                             <div class="toolbar-btn"><span>🖍️</span> <span class="btn-label">Annotation</span></div>
-                            <div class="toolbar-btn"><span>🌐</span> <span class="btn-label">Dịch</span></div>
-                            <div class="toolbar-btn"><span>{}</span> <span class="btn-label">Chạy JS</span></div>
+                            <div class="toolbar-btn"><span>🌐</span> <span class="btn-label">Translate</span></div>
+                            <div class="toolbar-btn"><span>{}</span> <span class="btn-label">Run JS</span></div>
                             <div class="toolbar-btn"><span>🤖</span> <span class="btn-label">AI Chat (BETA)</span></div>
-                            <div class="toolbar-btn"><span>🖥️</span> <span class="btn-label">Responsive</span></div>
-                            <div class="toolbar-btn"><span>👀</span> <span class="btn-label">Xem Preview</span></div>
-                            <div class="toolbar-btn"><span>🎮</span> <span class="btn-label">Giải Trí</span></div>
-                            <div class="toolbar-btn"><span>⚙️</span> <span class="btn-label">Cài Đặt</span></div>
+                            <div class="toolbar-btn"><span>🖥️</span> <span class="btn-label">Responsive View</span></div>
+                            <div class="toolbar-btn"><span>👀</span> <span class="btn-label">Preview</span></div>
+                            <div class="toolbar-btn"><span>🎮</span> <span class="btn-label">Entertainment</span></div>
+                            <div class="toolbar-btn"><span>⚙️</span> <span class="btn-label">Settings</span></div>
                         </div>
                     </div>
                 </div>
@@ -208,14 +222,14 @@
                 <span class="text-indigo-600 font-bold text-[10px] tracking-widest uppercase">Live Connection</span>
                 <h2 class="text-5xl font-black mt-6 mb-8 tracking-tighter italic">SASS HUD Integration</h2>
                 <p class="text-slate-500 text-lg mb-10 leading-relaxed">
-                    Kết nối trực tiếp tới bộ công cụ **Duy Anh Dev Suite**. Nhận thông báo lỗi SASS tức thì qua WebSocket và chuyển hướng tới trình chỉnh sửa chuyên sâu chỉ với 1 click.
+                    Connect directly to the **Duy Anh** toolkit.
                 </p>
                 <div class="p-6 bg-white border border-slate-200 rounded-2xl flex items-center justify-between shadow-sm">
                     <div class="flex items-center gap-4">
                         <div class="w-10 h-10 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center font-bold italic">DS</div>
-                        <span class="font-bold text-sm">Duy Anh Dev Suite</span>
+                        <span class="font-bold text-sm">Duy Anh toolkit</span>
                     </div>
-                    <a href="https://duyanh.dev/suite" class="text-xs font-bold text-indigo-600 hover:underline flex items-center gap-2">
+                    <a href="https://duyanh-dev.github.io/da-tool-landingpage/" class="text-xs font-bold text-indigo-600 hover:underline flex items-center gap-2">
                         OPEN TOOL <i class="fa-solid fa-external-link text-[10px]"></i>
                     </a>
                 </div>
@@ -237,8 +251,8 @@
     <!-- Detailed Features Grid -->
     <section id="features" class="py-32 px-6 max-w-7xl mx-auto">
         <div class="text-center mb-24">
-            <h2 class="text-4xl font-black tracking-tighter uppercase italic">Mổ xẻ 16+ Chức năng</h2>
-            <p class="text-slate-400 mt-4 font-medium">Tất cả những gì bạn cần để tối ưu hóa quy trình làm việc.</p>
+            <h2 class="text-4xl font-black tracking-tighter uppercase italic">Explore 16+ Features</h2>
+            <p class="text-slate-400 mt-4 font-medium">Everything you need to streamline your workflow.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -246,82 +260,82 @@
             <div class="bento-card p-8">
                 <div class="text-2xl mb-4">🎨</div>
                 <h4 class="font-bold mb-2">Edit CSS</h4>
-                <p class="text-[11px] text-slate-400">Thay đổi style của bất kỳ website nào trực tiếp và lưu lại CSS code.</p>
+                <p class="text-[11px] text-slate-400">Modify any website style directly and save your custom CSS changes.</p>
             </div>
             <div class="bento-card p-8">
                 <div class="text-2xl mb-4">🏷️</div>
                 <h4 class="font-bold mb-2">Attributes</h4>
-                <p class="text-[11px] text-slate-400">Quét nhanh Class, ID và các thuộc tính ẩn của phần tử DOM.</p>
+                <p class="text-[11px] text-slate-400">Quickly inspect classes, IDs, and hidden attributes of DOM elements.</p>
             </div>
             <div class="bento-card p-8">
                 <div class="text-2xl mb-4">📝</div>
                 <h4 class="font-bold mb-2">Notes</h4>
-                <p class="text-[11px] text-slate-400">Ghi chú nhanh ý tưởng thiết kế hoặc mã nguồn ngay trên trang.</p>
+                <p class="text-[11px] text-slate-400">Capture design ideas or code notes directly on the current page.</p>
             </div>
             <div class="bento-card p-8">
                 <div class="text-2xl mb-4">📋</div>
                 <h4 class="font-bold mb-2">Clipboard</h4>
-                <p class="text-[11px] text-slate-400">Tự động bắt sự kiện 'copy' và quản lý lịch sử sao chép thông minh.</p>
+                <p class="text-[11px] text-slate-400">Track copy events and manage clipboard history more efficiently.</p>
             </div>
             <div class="bento-card p-8">
                 <div class="text-2xl mb-4">🧬</div>
                 <h4 class="font-bold mb-2">SVG Base64</h4>
-                <p class="text-[11px] text-slate-400">Chuyển đổi các hình vẽ SVG trên trang sang mã Base64 cực nhanh.</p>
+                <p class="text-[11px] text-slate-400">Convert on-page SVG graphics into Base64 strings in seconds.</p>
             </div>
             <div class="bento-card p-8">
                 <div class="text-2xl mb-4">✏️</div>
                 <h4 class="font-bold mb-2">Change Text</h4>
-                <p class="text-[11px] text-slate-400">Kích hoạt chế độ chỉnh sửa nội dung văn bản trực tiếp trên giao diện.</p>
+                <p class="text-[11px] text-slate-400">Enable direct text editing mode right on the live interface.</p>
             </div>
             <div class="bento-card p-8">
                 <div class="text-2xl mb-4">📱</div>
                 <h4 class="font-bold mb-2">QR Code</h4>
-                <p class="text-[11px] text-slate-400">Chuyển đổi URL hoặc đoạn văn bản thành mã QR để check trên Mobile.</p>
+                <p class="text-[11px] text-slate-400">Turn URLs or text snippets into QR codes for mobile testing.</p>
             </div>
             <div class="bento-card p-8">
                 <div class="text-2xl mb-4">🔎</div>
-                <h4 class="font-bold mb-2">Phóng To</h4>
-                <p class="text-[11px] text-slate-400">Kính lúp giúp soi chi tiết các pixel và giao diện siêu nhỏ.</p>
+                <h4 class="font-bold mb-2">Zoom</h4>
+                <p class="text-[11px] text-slate-400">Inspect tiny UI details and pixel-level elements with precision.</p>
             </div>
             <div class="bento-card p-8">
                 <div class="text-2xl mb-4">🖍️</div>
                 <h4 class="font-bold mb-2">Annotation</h4>
-                <p class="text-[11px] text-slate-400">Vẽ và ghi chú trực tiếp lên màn hình để feedback hoặc thuyết trình.</p>
+                <p class="text-[11px] text-slate-400">Draw and annotate directly on screen for feedback and demos.</p>
             </div>
             <div class="bento-card p-8">
                 <div class="text-2xl mb-4">🌐</div>
                 <h4 class="font-bold mb-2">Translate</h4>
-                <p class="text-[11px] text-slate-400">Dịch nhanh ngôn ngữ trên trang bằng tích hợp Google Translate.</p>
+                <p class="text-[11px] text-slate-400">Translate page content instantly with integrated language tools.</p>
             </div>
             <div class="bento-card p-8">
                 <div class="text-2xl mb-4">{}</div>
                 <h4 class="font-bold mb-2">Inject JS</h4>
-                <p class="text-[11px] text-slate-400">Nhúng các đoạn mã JavaScript tùy chỉnh để thực thi trên trang.</p>
+                <p class="text-[11px] text-slate-400">Inject custom JavaScript snippets and execute them on demand.</p>
             </div>
             <div class="bento-card p-8">
                 <div class="text-2xl mb-4">🤖</div>
                 <h4 class="font-bold mb-2">AI Chat</h4>
-                <p class="text-[11px] text-slate-400">Trợ lý lập trình ngay trong Toolbar hỗ trợ giải đáp logic code.</p>
+                <p class="text-[11px] text-slate-400">Get coding support directly inside the toolbar with AI Chat.</p>
             </div>
             <div class="bento-card p-8">
                 <div class="text-2xl mb-4">🖥️</div>
                 <h4 class="font-bold mb-2">Responsive</h4>
-                <p class="text-[11px] text-slate-400">Kiểm tra hiển thị web trên mọi kích thước màn hình chuẩn Device.</p>
+                <p class="text-[11px] text-slate-400">Preview your site across common device sizes and breakpoints.</p>
             </div>
             <div class="bento-card p-8">
                 <div class="text-2xl mb-4">👀</div>
                 <h4 class="font-bold mb-2">Preview</h4>
-                <p class="text-[11px] text-slate-400">Xem nhanh bản xem trước của trang sau các chỉnh sửa ảo.</p>
+                <p class="text-[11px] text-slate-400">Quickly review the page after virtual edits and experiments.</p>
             </div>
             <div class="bento-card p-8">
                 <div class="text-2xl mb-4">🎮</div>
-                <h4 class="font-bold mb-2">Giải Trí</h4>
-                <p class="text-[11px] text-slate-400">Các mini-games và tính năng thư giãn tích hợp cho Developer.</p>
+                <h4 class="font-bold mb-2">Entertainment</h4>
+                <p class="text-[11px] text-slate-400">Enjoy built-in mini games and quick breaks while you work.</p>
             </div>
             <div class="bento-card p-8">
                 <div class="text-2xl mb-4">⚙️</div>
-                <h4 class="font-bold mb-2">Cài Đặt</h4>
-                <p class="text-[11px] text-slate-400">Tùy chỉnh theme, vị trí toolbar và ẩn hiện các chức năng.</p>
+                <h4 class="font-bold mb-2">Settings</h4>
+                <p class="text-[11px] text-slate-400">Customize themes, toolbar position, and feature visibility.</p>
             </div>
         </div>
     </section>
@@ -330,16 +344,12 @@
     <footer class="py-24 text-center border-t border-slate-100">
         <div class="max-w-4xl mx-auto px-6">
             <h2 class="text-4xl font-extrabold mb-10 tracking-tighter italic uppercase">Build better, <br> Build faster.</h2>
-            <div class="flex justify-center gap-6 mb-16">
-                <a href="#" class="px-10 py-5 bg-indigo-600 text-white rounded-2xl font-bold shadow-xl shadow-indigo-100">INSTALL NOW</a>
-                <a href="https://github.com" class="px-10 py-5 glass text-slate-900 rounded-2xl font-bold border-slate-200">GITHUB REPO</a>
-            </div>
-            <p class="text-slate-400 text-[10px] tracking-[0.4em] font-extrabold uppercase">&copy; 2026 DUYANH.PRO | OPEN SOURCE EXTENSION</p>
+            <p class="text-slate-400 text-[10px] tracking-[0.4em] font-extrabold uppercase">&copy; 2026 DUYANH.PRO | ULTRA SIDEBAR EXTENSION</p>
         </div>
     </footer>
 
     <script>
-        // --- LOGIC KÉO THẢ TỰ DO TRONG KHUNG ---
+        // Free drag logic inside the workspace
         const toolbar = document.getElementById('interactive-toolbar');
         const handle = document.getElementById('drag-handle');
         const workspace = toolbar.parentElement;
@@ -347,7 +357,7 @@
         let isDragging = false;
         let startX, startY, initialX, initialY;
 
-        // Đặt vị trí mặc định ban đầu
+        // Initial toolbar position
         toolbar.style.left = '20px';
         toolbar.style.top = '80px';
 
@@ -374,8 +384,7 @@
             let newX = initialX + dx;
             let newY = initialY + dy;
 
-            // Cho phép kéo tự do nhưng giới hạn trong khung workspace demo
-            // Duy Anh có thể chỉnh rect.width thành window.innerWidth nếu muốn kéo ra toàn trang
+            // Allow free drag, constrained within demo workspace bounds
             newX = Math.max(0, Math.min(newX, rect.width - tbRect.width));
             newY = Math.max(0, Math.min(newY, rect.height - tbRect.height));
 
