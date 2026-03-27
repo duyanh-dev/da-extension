@@ -65,7 +65,7 @@
             position: absolute;
             width: 56px;
             height: auto;
-            max-height: 550px;
+            max-height: 80%;
             border-radius: 18px;
             transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
             overflow: hidden;
@@ -74,13 +74,21 @@
             z-index: 1000;
             user-select: none;
             cursor: default;
+            touch-action: none; /* Crucial for mobile drag */
         }
 
-        #interactive-toolbar:hover {
-            width: 200px;
-            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.1);
+        @media (min-width: 1024px) {
+            #interactive-toolbar:hover {
+                width: 200px;
+                box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.1);
+            }
+            #interactive-toolbar:hover .btn-label {
+                opacity: 1;
+                pointer-events: auto;
+            }
         }
 
+        /* For mobile, we might keep it thin or use a different interaction, but for now we follow hover logic */
         .toolbar-btn {
             display: flex;
             align-items: center;
@@ -104,11 +112,6 @@
             color: #475569;
             transition: opacity 0.2s;
             pointer-events: none;
-        }
-
-        #interactive-toolbar:hover .btn-label {
-            opacity: 1;
-            pointer-events: auto;
         }
 
         #drag-handle {
@@ -135,45 +138,67 @@
             background-image: radial-gradient(#e2e8f0 1.2px, transparent 1.2px);
             background-size: 24px 24px;
         }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-animation { animation: float 4s ease-in-out infinite; }
     </style>
 </head>
 <body class="selection:bg-indigo-100">
 
     <!-- Header -->
     <nav class="fixed top-0 w-full z-[2000] glass border-b border-slate-200/60">
-        <div class="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-6 md:px-8 h-20 flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-white shadow-lg">DA</div>
-                <span class="text-xl font-extrabold tracking-tight uppercase">Ultra<span class="text-indigo-600">Sidebar</span></span>
+                <span class="text-lg md:text-xl font-extrabold tracking-tight uppercase">Dev<span class="text-indigo-600">ProSuite</span></span>
             </div>
-            <div class="hidden md:flex gap-10 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+            <div class="hidden md:flex items-center gap-10 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
                 <a href="#playground" class="hover:text-indigo-600 transition">Playground</a>
                 <a href="#features" class="hover:text-indigo-600 transition">Features</a>
                 <a href="#sass-hud" class="hover:text-indigo-600 transition">SASS HUD</a>
+                <a href="https://github.com/duyanh-dev/my-project-desktop-tool" target="_blank" class="flex items-center gap-2 text-slate-900 hover:text-indigo-600 transition border-l pl-10 border-slate-200">
+                    <i class="fa-brands fa-github text-base"></i> GitHub
+                </a>
+            </div>
+            <div class="md:hidden flex items-center">
+                <a href="https://github.com/duyanh-dev/supertool1" target="_blank" class="w-10 h-10 rounded-full glass flex items-center justify-center text-slate-900">
+                    <i class="fa-brands fa-github"></i>
+                </a>
             </div>
         </div>
     </nav>
 
     <!-- Hero & Drag Playground -->
-    <section id="playground" class="relative pt-40 pb-24 px-6 min-h-screen bg-white">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16">
+    <section id="playground" class="relative pt-32 md:pt-48 pb-24 px-6 min-h-screen bg-white">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <!-- Content -->
-            <div class="lg:col-span-6">
+            <div class="lg:col-span-6 text-center lg:text-left">
                 <span class="inline-block px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-600 text-[10px] font-bold mb-6 tracking-widest uppercase italic">Clean & Light Interface</span>
-                <h1 class="text-6xl md:text-8xl font-black mb-8 leading-tight tracking-tighter italic">
+                <h1 class="text-5xl md:text-7xl xl:text-8xl font-black mb-8 leading-tight tracking-tighter italic">
                     THE POWER <br> <span class="gradient-text">ON SIDEBAR.</span>
                 </h1>
-                <p class="text-slate-500 text-xl max-w-lg mb-12 font-medium">
+                <p class="text-slate-500 text-lg md:text-xl max-w-lg mx-auto lg:mx-0 mb-12 font-medium">
                     The most versatile extension for web developers, combining 16+ tools in one elegant sliding sidebar.
                 </p>
-                <div class="flex flex-wrap gap-4">
-                    <button onclick="scrollToId('features')" class="px-8 py-4 glass text-slate-900 rounded-2xl font-bold hover:bg-white transition-all">Explore Features</button>
+                <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                    <!-- <button onclick="scrollToId('features')" class="px-8 py-4 bg-indigo-600 text-white rounded-2xl font-bold hover:shadow-xl hover:shadow-indigo-200 transition-all">Explore Features</button> -->
+                    <a href="https://github.com/duyanh-dev/supertool1/releases/tag/v1.1.0" target="_blank" class="px-8 py-4 bg-indigo-600 text-white rounded-2xl font-bold hover:shadow-xl hover:shadow-indigo-200 transition-all">
+                        <i class="fa-brands fa-github"></i> Download
+                    </a>
+                    <a href="https://github.com/duyanh-dev/supertool1" target="_blank" class="px-8 py-4 glass text-slate-900 rounded-2xl font-bold hover:bg-white flex items-center gap-3 transition-all">
+                        <i class="fa-brands fa-github"></i> View Repository
+                    </a>
                 </div>
             </div>
 
             <!-- Workspace Demo -->
             <div class="lg:col-span-6 relative">
-                <div class="w-full h-[600px] glass rounded-[32px] border-slate-200/60 workspace-bg relative overflow-hidden shadow-inner p-6">
+                <div class="w-full h-[500px] md:h-[600px] glass rounded-[32px] border-slate-200/60 workspace-bg relative overflow-hidden shadow-inner p-6">
                     <div class="flex justify-between items-center mb-10 text-slate-400">
                         <div class="flex gap-2">
                             <div class="w-3 h-3 rounded-full bg-slate-200"></div>
@@ -183,9 +208,11 @@
                         <span class="text-[10px] font-bold uppercase tracking-widest">Interactive Workspace</span>
                     </div>
 
-                    <div class="flex flex-col items-center justify-center h-full text-center pointer-events-none">
-                        <i class="fa-solid fa-arrows-up-down-left-right text-4xl text-slate-200 mb-6"></i>
-                        <p class="text-slate-400 font-bold max-w-xs">Drag the ⋮⋮ handle to move the toolbar anywhere inside this workspace.</p>
+                    <div class="flex flex-col items-center justify-center h-full text-center pointer-events-none px-4">
+                        <div class="w-16 h-16 bg-white rounded-3xl shadow-lg flex items-center justify-center mb-6 float-animation">
+                            <i class="fa-solid fa-arrows-up-down-left-right text-2xl text-indigo-500"></i>
+                        </div>
+                        <p class="text-slate-400 font-bold max-w-xs text-sm md:text-base">Drag the ⋮⋮ handle to move the toolbar anywhere inside this workspace.</p>
                     </div>
 
                     <!-- INTERACTIVE TOOLBAR (FREE DRAG) -->
@@ -216,13 +243,13 @@
     </section>
 
     <!-- SASS HUD & Suite Connection -->
-    <section id="sass-hud" class="py-32 bg-slate-50 border-y border-slate-200">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+    <section id="sass-hud" class="py-24 md:py-32 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
             <div>
                 <span class="text-indigo-600 font-bold text-[10px] tracking-widest uppercase">Live Connection</span>
-                <h2 class="text-5xl font-black mt-6 mb-8 tracking-tighter italic">SASS HUD Integration</h2>
-                <p class="text-slate-500 text-lg mb-10 leading-relaxed">
-                    Connect directly to the **Duy Anh** toolkit.
+                <h2 class="text-4xl md:text-5xl font-black mt-6 mb-8 tracking-tighter italic">SASS HUD Integration</h2>
+                <p class="text-slate-500 text-base md:text-lg mb-10 leading-relaxed">
+                    Connect directly to the **Duy Anh** toolkit for real-time style management and error reporting.
                 </p>
                 <div class="p-6 bg-white border border-slate-200 rounded-2xl flex items-center justify-between shadow-sm">
                     <div class="flex items-center gap-4">
@@ -235,13 +262,13 @@
                 </div>
             </div>
             <div class="relative">
-                <div class="glass p-4 rounded-3xl border-slate-200 shadow-xl overflow-hidden min-h-[300px] flex items-center justify-center bg-white/40">
-                    <div class="w-full max-w-sm p-4 bg-slate-900 text-white rounded-2xl shadow-2xl border-l-[6px] border-red-500 animate-pulse">
-                        <div class="flex justify-between items-center mb-2">
-                            <b class="text-red-400 text-[10px] uppercase">🔥 SASS Compiler Error</b>
-                            <span class="text-slate-600">×</span>
+                <div class="glass p-4 rounded-3xl border-slate-200 shadow-xl overflow-hidden min-h-[250px] flex items-center justify-center bg-white/40">
+                    <div class="w-full max-w-sm p-5 bg-slate-900 text-white rounded-2xl shadow-2xl border-l-[6px] border-red-500 animate-pulse">
+                        <div class="flex justify-between items-center mb-3">
+                            <b class="text-red-400 text-[10px] uppercase tracking-wider">🔥 SASS Compiler Error</b>
+                            <span class="text-slate-600 text-lg">×</span>
                         </div>
-                        <p class="text-[11px] font-mono text-slate-300">Undefined variable: $primary-color <br> Line 42 in <span class="text-red-400">main.scss</span></p>
+                        <p class="text-[12px] font-mono text-slate-300 leading-relaxed">Undefined variable: $primary-color <br> Line 42 in <span class="text-red-400">main.scss</span></p>
                     </div>
                 </div>
             </div>
@@ -249,107 +276,115 @@
     </section>
 
     <!-- Detailed Features Grid -->
-    <section id="features" class="py-32 px-6 max-w-7xl mx-auto">
-        <div class="text-center mb-24">
-            <h2 class="text-4xl font-black tracking-tighter uppercase italic">Explore 16+ Features</h2>
+    <section id="features" class="py-24 md:py-32 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16 md:mb-24">
+            <h2 class="text-3xl md:text-4xl font-black tracking-tighter uppercase italic">Explore 16+ Features</h2>
             <p class="text-slate-400 mt-4 font-medium">Everything you need to streamline your workflow.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <!-- Render all 16 buttons with info -->
             <div class="bento-card p-8">
-                <div class="text-2xl mb-4">🎨</div>
+                <div class="text-3xl mb-4">🎨</div>
                 <h4 class="font-bold mb-2">Edit CSS</h4>
-                <p class="text-[11px] text-slate-400">Modify any website style directly and save your custom CSS changes.</p>
+                <p class="text-xs text-slate-400 leading-relaxed">Modify any website style directly and save your custom CSS changes.</p>
             </div>
             <div class="bento-card p-8">
-                <div class="text-2xl mb-4">🏷️</div>
+                <div class="text-3xl mb-4">🏷️</div>
                 <h4 class="font-bold mb-2">Attributes</h4>
-                <p class="text-[11px] text-slate-400">Quickly inspect classes, IDs, and hidden attributes of DOM elements.</p>
+                <p class="text-xs text-slate-400 leading-relaxed">Quickly inspect classes, IDs, and hidden attributes of DOM elements.</p>
             </div>
             <div class="bento-card p-8">
-                <div class="text-2xl mb-4">📝</div>
+                <div class="text-3xl mb-4">📝</div>
                 <h4 class="font-bold mb-2">Notes</h4>
-                <p class="text-[11px] text-slate-400">Capture design ideas or code notes directly on the current page.</p>
+                <p class="text-xs text-slate-400 leading-relaxed">Capture design ideas or code notes directly on the current page.</p>
             </div>
             <div class="bento-card p-8">
-                <div class="text-2xl mb-4">📋</div>
+                <div class="text-3xl mb-4">📋</div>
                 <h4 class="font-bold mb-2">Clipboard</h4>
-                <p class="text-[11px] text-slate-400">Track copy events and manage clipboard history more efficiently.</p>
+                <p class="text-xs text-slate-400 leading-relaxed">Track copy events and manage clipboard history more efficiently.</p>
             </div>
             <div class="bento-card p-8">
-                <div class="text-2xl mb-4">🧬</div>
+                <div class="text-3xl mb-4">🧬</div>
                 <h4 class="font-bold mb-2">SVG Base64</h4>
-                <p class="text-[11px] text-slate-400">Convert on-page SVG graphics into Base64 strings in seconds.</p>
+                <p class="text-xs text-slate-400 leading-relaxed">Convert on-page SVG graphics into Base64 strings in seconds.</p>
             </div>
             <div class="bento-card p-8">
-                <div class="text-2xl mb-4">✏️</div>
+                <div class="text-3xl mb-4">✏️</div>
                 <h4 class="font-bold mb-2">Change Text</h4>
-                <p class="text-[11px] text-slate-400">Enable direct text editing mode right on the live interface.</p>
+                <p class="text-xs text-slate-400 leading-relaxed">Enable direct text editing mode right on the live interface.</p>
             </div>
             <div class="bento-card p-8">
-                <div class="text-2xl mb-4">📱</div>
+                <div class="text-3xl mb-4">📱</div>
                 <h4 class="font-bold mb-2">QR Code</h4>
-                <p class="text-[11px] text-slate-400">Turn URLs or text snippets into QR codes for mobile testing.</p>
+                <p class="text-xs text-slate-400 leading-relaxed">Turn URLs or text snippets into QR codes for mobile testing.</p>
             </div>
             <div class="bento-card p-8">
-                <div class="text-2xl mb-4">🔎</div>
+                <div class="text-3xl mb-4">🔎</div>
                 <h4 class="font-bold mb-2">Zoom</h4>
-                <p class="text-[11px] text-slate-400">Inspect tiny UI details and pixel-level elements with precision.</p>
+                <p class="text-xs text-slate-400 leading-relaxed">Inspect tiny UI details and pixel-level elements with precision.</p>
             </div>
             <div class="bento-card p-8">
-                <div class="text-2xl mb-4">🖍️</div>
+                <div class="text-3xl mb-4">🖍️</div>
                 <h4 class="font-bold mb-2">Annotation</h4>
-                <p class="text-[11px] text-slate-400">Draw and annotate directly on screen for feedback and demos.</p>
+                <p class="text-xs text-slate-400 leading-relaxed">Draw and annotate directly on screen for feedback and demos.</p>
             </div>
             <div class="bento-card p-8">
-                <div class="text-2xl mb-4">🌐</div>
+                <div class="text-3xl mb-4">🌐</div>
                 <h4 class="font-bold mb-2">Translate</h4>
-                <p class="text-[11px] text-slate-400">Translate page content instantly with integrated language tools.</p>
+                <p class="text-xs text-slate-400 leading-relaxed">Translate page content instantly with integrated language tools.</p>
             </div>
             <div class="bento-card p-8">
-                <div class="text-2xl mb-4">{}</div>
+                <div class="text-3xl mb-4">{}</div>
                 <h4 class="font-bold mb-2">Inject JS</h4>
-                <p class="text-[11px] text-slate-400">Inject custom JavaScript snippets and execute them on demand.</p>
+                <p class="text-xs text-slate-400 leading-relaxed">Inject custom JavaScript snippets and execute them on demand.</p>
             </div>
             <div class="bento-card p-8">
-                <div class="text-2xl mb-4">🤖</div>
+                <div class="text-3xl mb-4">🤖</div>
                 <h4 class="font-bold mb-2">AI Chat</h4>
-                <p class="text-[11px] text-slate-400">Get coding support directly inside the toolbar with AI Chat.</p>
+                <p class="text-xs text-slate-400 leading-relaxed">Get coding support directly inside the toolbar with AI Chat.</p>
             </div>
             <div class="bento-card p-8">
-                <div class="text-2xl mb-4">🖥️</div>
+                <div class="text-3xl mb-4">🖥️</div>
                 <h4 class="font-bold mb-2">Responsive</h4>
-                <p class="text-[11px] text-slate-400">Preview your site across common device sizes and breakpoints.</p>
+                <p class="text-xs text-slate-400 leading-relaxed">Preview your site across common device sizes and breakpoints.</p>
             </div>
             <div class="bento-card p-8">
-                <div class="text-2xl mb-4">👀</div>
+                <div class="text-3xl mb-4">👀</div>
                 <h4 class="font-bold mb-2">Preview</h4>
-                <p class="text-[11px] text-slate-400">Quickly review the page after virtual edits and experiments.</p>
+                <p class="text-xs text-slate-400 leading-relaxed">Quickly review the page after virtual edits and experiments.</p>
             </div>
             <div class="bento-card p-8">
-                <div class="text-2xl mb-4">🎮</div>
+                <div class="text-3xl mb-4">🎮</div>
                 <h4 class="font-bold mb-2">Entertainment</h4>
-                <p class="text-[11px] text-slate-400">Enjoy built-in mini games and quick breaks while you work.</p>
+                <p class="text-xs text-slate-400 leading-relaxed">Enjoy built-in mini games and quick breaks while you work.</p>
             </div>
             <div class="bento-card p-8">
-                <div class="text-2xl mb-4">⚙️</div>
+                <div class="text-3xl mb-4">⚙️</div>
                 <h4 class="font-bold mb-2">Settings</h4>
-                <p class="text-[11px] text-slate-400">Customize themes, toolbar position, and feature visibility.</p>
+                <p class="text-xs text-slate-400 leading-relaxed">Customize themes, toolbar position, and feature visibility.</p>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="py-24 text-center border-t border-slate-100">
+    <footer class="py-24 text-center border-t border-slate-100 bg-white">
         <div class="max-w-4xl mx-auto px-6">
-            <h2 class="text-4xl font-extrabold mb-10 tracking-tighter italic uppercase">Build better, <br> Build faster.</h2>
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-10 tracking-tighter italic uppercase">Build better, <br> Build faster.</h2>
+            <div class="flex justify-center gap-6 mb-12">
+                <a href="https://github.com/duyanh-dev/da-extension" target="_blank" class="w-12 h-12 rounded-full glass flex items-center justify-center text-slate-600 hover:text-indigo-600 hover:scale-110 transition-all">
+                    <i class="fa-brands fa-github text-xl"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full glass flex items-center justify-center text-slate-600 hover:text-indigo-600 hover:scale-110 transition-all">
+                    <i class="fa-solid fa-globe text-xl"></i>
+                </a>
+            </div>
             <p class="text-slate-400 text-[10px] tracking-[0.4em] font-extrabold uppercase">&copy; 2026 DUYANH.PRO | ULTRA SIDEBAR EXTENSION</p>
         </div>
     </footer>
 
     <script>
-        // Free drag logic inside the workspace
+        // Drag logic for the workspace
         const toolbar = document.getElementById('interactive-toolbar');
         const handle = document.getElementById('drag-handle');
         const workspace = toolbar.parentElement;
@@ -359,24 +394,31 @@
 
         // Initial toolbar position
         toolbar.style.left = '20px';
-        toolbar.style.top = '80px';
+        toolbar.style.top = '40px';
 
-        handle.addEventListener('mousedown', (e) => {
+        const startDrag = (e) => {
             isDragging = true;
-            startX = e.clientX;
-            startY = e.clientY;
+            const clientX = e.clientX || e.touches[0].clientX;
+            const clientY = e.clientY || e.touches[0].clientY;
+            
+            startX = clientX;
+            startY = clientY;
             initialX = toolbar.offsetLeft;
             initialY = toolbar.offsetTop;
             
             document.body.style.cursor = 'grabbing';
-            e.preventDefault();
-        });
+            // Only prevent default on mouse to avoid blocking scroll if needed
+            if (e.type === 'mousedown') e.preventDefault(); 
+        };
 
-        window.addEventListener('mousemove', (e) => {
+        const moveDrag = (e) => {
             if (!isDragging) return;
             
-            const dx = e.clientX - startX;
-            const dy = e.clientY - startY;
+            const clientX = e.clientX || e.touches[0].clientX;
+            const clientY = e.clientY || e.touches[0].clientY;
+            
+            const dx = clientX - startX;
+            const dy = clientY - startY;
             
             const rect = workspace.getBoundingClientRect();
             const tbRect = toolbar.getBoundingClientRect();
@@ -384,26 +426,51 @@
             let newX = initialX + dx;
             let newY = initialY + dy;
 
-            // Allow free drag, constrained within demo workspace bounds
+            // Constrain within demo workspace bounds
             newX = Math.max(0, Math.min(newX, rect.width - tbRect.width));
             newY = Math.max(0, Math.min(newY, rect.height - tbRect.height));
 
             toolbar.style.left = newX + 'px';
             toolbar.style.top = newY + 'px';
-        });
+            
+            // Prevent scrolling on touch while dragging
+            if (e.touches) e.preventDefault();
+        };
 
-        window.addEventListener('mouseup', () => {
+        const stopDrag = () => {
             if (isDragging) {
                 isDragging = false;
                 document.body.style.cursor = 'default';
             }
-        });
+        };
+
+        // Mouse Events
+        handle.addEventListener('mousedown', startDrag);
+        window.addEventListener('mousemove', moveDrag);
+        window.addEventListener('mouseup', stopDrag);
+
+        // Touch Events (Mobile Support)
+        handle.addEventListener('touchstart', startDrag, { passive: false });
+        window.addEventListener('touchmove', moveDrag, { passive: false });
+        window.addEventListener('touchend', stopDrag);
 
         function scrollToId(id) {
-            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+            const element = document.getElementById(id);
+            if (element) {
+                const navHeight = 80;
+                const bodyRect = document.body.getBoundingClientRect().top;
+                const elementRect = element.getBoundingClientRect().top;
+                const elementPosition = elementRect - bodyRect;
+                const offsetPosition = elementPosition - navHeight;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
         }
 
-        // Intersection Reveal
+        // Intersection Reveal Animation
         const obs = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -411,9 +478,9 @@
                     entry.target.classList.remove('opacity-0', 'translate-y-10');
                 }
             });
-        }, { threshold: 0.1 });
+        }, { threshold: 0.05 });
 
-        document.querySelectorAll('.bento-card').forEach(el => {
+        document.querySelectorAll('.bento-card, #sass-hud > div').forEach(el => {
             el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
             obs.observe(el);
         });
